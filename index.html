@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekend Stambuł</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:#0f0e17;color:#fffffe;min-height:100vh;}
+
+  /* HERO */
+  .hero{position:relative;background:linear-gradient(135deg,#1a0533 0%,#0d1b2a 50%,#1a0a00 100%);padding:70px 40px 60px;text-align:center;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(212,101,15,.25) 0%,transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(130,50,180,.2) 0%,transparent 60%);}
+  .hero-skyline{position:absolute;bottom:0;left:0;right:0;height:90px;opacity:.15;}
+  .hero h1{font-family:'Playfair Display',serif;font-size:3.2rem;letter-spacing:.05em;position:relative;background:linear-gradient(135deg,#f5d87e,#e07b39);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .hero-sub{position:relative;margin-top:10px;font-size:.95rem;color:rgba(255,255,255,.5);letter-spacing:.15em;text-transform:uppercase;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:8px 20px;font-size:.82rem;color:rgba(255,255,255,.6);position:relative;}
+  .container{max-width:860px;margin:0 auto;padding:40px 20px 60px;}
+
+  /* DAY HEADER */
+  .day-header{display:flex;align-items:center;gap:16px;margin:44px 0 20px;}
+  .day-pill{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:5px 14px;border-radius:50px;white-space:nowrap;}
+  .day-pill.friday{background:rgba(130,50,180,.25);color:#c084fc;border:1px solid rgba(192,132,252,.3);}
+  .day-pill.saturday{background:rgba(212,101,15,.25);color:#fb923c;border:1px solid rgba(251,146,60,.3);}
+  .day-pill.sunday{background:rgba(20,150,100,.25);color:#34d399;border:1px solid rgba(52,211,153,.3);}
+  .day-title{font-family:'Playfair Display',serif;font-size:1.55rem;color:#fffffe;}
+  .day-divider{flex:1;height:1px;background:linear-gradient(to right,rgba(255,255,255,.1),transparent);}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding-left:28px;}
+  .timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,rgba(255,255,255,.12),rgba(255,255,255,.04));border-radius:2px;}
+  .tl-item{position:relative;margin-bottom:10px;}
+  .tl-item::before{content:'';position:absolute;left:-24px;top:18px;width:8px;height:8px;border-radius:50%;background:#444;border:2px solid #222;}
+  .tl-item.highlight::before{background:#f5d87e;box-shadow:0 0 8px rgba(245,216,126,.5);}
+  .tl-item.night::before{background:#c084fc;box-shadow:0 0 8px rgba(192,132,252,.5);}
+  .tl-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;transition:background .2s,border-color .2s,transform .15s;}
+  .tl-card.clickable{cursor:pointer;}
+  .tl-card.clickable:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2);transform:translateY(-1px);}
+  .tl-card.highlight{background:rgba(245,216,126,.07);border-color:rgba(245,216,126,.2);}
+  .tl-card.highlight.clickable:hover{background:rgba(245,216,126,.14);border-color:rgba(245,216,126,.4);}
+  .tl-card.night{background:rgba(130,50,180,.1);border-color:rgba(192,132,252,.2);}
+  .tl-card.transport{background:rgba(56,189,248,.06);border-color:rgba(56,189,248,.15);}
+  .tl-card.transport.clickable:hover{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.3);}
+  .tl-time{font-size:.72rem;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.35);margin-bottom:5px;}
+  .tl-title{font-size:.97rem;font-weight:600;color:#fffffe;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .tl-icon{font-size:1rem;}
+  .tl-desc{font-size:.82rem;color:rgba(255,255,255,.45);margin-top:5px;line-height:1.5;}
+  .tap-hint{font-size:.68rem;color:rgba(255,255,255,.22);margin-top:6px;display:flex;align-items:center;gap:4px;}
+  .see-all-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;font-size:.75rem;color:rgba(255,255,255,.55);cursor:pointer;transition:all .15s;}
+  .see-all-btn:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);}
+
+  /* CHIPS */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:50px;font-size:.75rem;font-weight:500;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);transition:all .15s;}
+  .chip.clickable{cursor:pointer;}
+  .chip.clickable:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);transform:scale(1.03);}
+  .chip.gold{background:rgba(245,216,126,.1);border-color:rgba(245,216,126,.25);color:#f5d87e;}
+  .chip.gold.clickable:hover{background:rgba(245,216,126,.2);border-color:rgba(245,216,126,.5);}
+  .chip.purple{background:rgba(192,132,252,.1);border-color:rgba(192,132,252,.25);color:#c084fc;}
+  .chip.purple.clickable:hover{background:rgba(192,132,252,.2);border-color:rgba(192,132,252,.5);}
+  .chip.blue{background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.25);color:#7dd3fc;}
+  .chip.green{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.25);color:#6ee7b7;}
+  .chip.orange{background:rgba(251,146,60,.1);border-color:rgba(251,146,60,.25);color:#fb923c;}
+  .chip.orange.clickable:hover{background:rgba(251,146,60,.2);border-color:rgba(251,146,60,.5);}
+
+  /* OPTIONS GRID */
+  .options-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px;}
+  .option-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:13px 15px;cursor:pointer;transition:all .2s;}
+  .option-card:hover{background:rgba(192,132,252,.15);border-color:rgba(192,132,252,.4);transform:translateY(-2px);}
+  .option-card.active{border-color:rgba(192,132,252,.35);background:rgba(130,50,180,.1);}
+  .option-num{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px;}
+  .option-name{font-size:.88rem;font-weight:600;color:#fffffe;}
+  .option-desc{font-size:.76rem;color:rgba(255,255,255,.4);margin-top:4px;line-height:1.45;}
+
+  /* TRANSPORT */
+  .transport-row{display:flex;align-items:center;gap:8px;font-size:.82rem;color:rgba(255,255,255,.5);flex-wrap:wrap;}
+  .transport-arrow{color:rgba(255,255,255,.2);font-size:.7rem;}
+  .transport-stop{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2);border-radius:6px;padding:3px 8px;font-size:.75rem;color:#7dd3fc;font-weight:500;}
+  .transport-meta{font-size:.75rem;color:rgba(255,255,255,.3);margin-top:6px;}
+  .info-note{font-size:.78rem;color:rgba(255,255,255,.35);font-style:italic;margin-top:6px;display:flex;align-items:flex-start;gap:6px;}
+  .info-note::before{content:'💡';font-style:normal;font-size:.8rem;}
+  .section-label{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);margin:14px 0 8px;}
+
+  /* BUDGET */
+  .budget-section{margin-top:50px;background:linear-gradient(135deg,rgba(245,216,126,.08),rgba(212,101,15,.06));border:1px solid rgba(245,216,126,.2);border-radius:18px;padding:28px 28px 24px;}
+  .budget-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:#f5d87e;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+  .budget-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:20px;}
+  .budget-item{background:rgba(0,0,0,.2);border-radius:12px;padding:14px 16px;border:1px solid rgba(255,255,255,.06);}
+  .budget-label{font-size:.72rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+  .budget-value{font-size:1.05rem;font-weight:700;color:#fffffe;}
+  .budget-total{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);}
+  .budget-total-label{font-size:.85rem;color:rgba(255,255,255,.5);font-weight:500;}
+  .budget-total-value{font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,#f5d87e,#e07b39);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+  /* FOOTER */
+  .footer{text-align:center;padding:30px 20px;font-size:.75rem;color:rgba(255,255,255,.2);border-top:1px solid rgba(255,255,255,.06);margin-top:20px;}
+  .footer strong{color:rgba(255,255,255,.4);font-weight:600;}
+
+  /* ═══ MODAL ═══ */
+  #modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:1000;align-items:flex-end;justify-content:center;}
+  #modal-overlay.open{display:flex;}
+  #modal{background:#1a1828;border:1px solid rgba(255,255,255,.12);border-radius:22px 22px 0 0;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;animation:slideUp .25s ease;}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .modal-header{position:sticky;top:0;background:#1a1828;border-bottom:1px solid rgba(255,255,255,.08);padding:18px 20px 14px;display:flex;align-items:flex-start;justify-content:space-between;border-radius:22px 22px 0 0;z-index:10;}
+  .modal-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fffffe;line-height:1.3;}
+  .modal-subtitle{font-size:.78rem;color:rgba(255,255,255,.4);margin-top:3px;}
+  #modal-close{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6);border-radius:50%;width:32px;height:32px;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:12px;transition:background .15s;}
+  #modal-close:hover{background:rgba(255,255,255,.15);}
+  .modal-body{padding:20px 20px 0;}
+
+  /* Map in modal */
+  .modal-map-wrap{margin:16px 20px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);height:220px;background:#111;position:relative;cursor:pointer;}
+  .modal-map-wrap iframe{width:100%;height:100%;border:0;display:block;pointer-events:none;}
+  .map-click-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px;background:linear-gradient(to top,rgba(0,0,0,.5) 0%,transparent 50%);opacity:0;transition:opacity .2s;}
+  .modal-map-wrap:hover .map-click-overlay{opacity:1;}
+  .map-click-hint{background:rgba(0,0,0,.7);backdrop-filter:blur(4px);border-radius:8px;padding:5px 10px;font-size:.72rem;color:rgba(255,255,255,.85);}
+
+  /* Map buttons */
+  .modal-map-buttons{display:flex;gap:8px;flex-wrap:wrap;padding:10px 20px 0;}
+  .map-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:10px;font-size:.75rem;font-weight:600;text-decoration:none;transition:all .15s;white-space:nowrap;}
+  .map-btn.apple{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.75);}
+  .map-btn.apple:hover{background:rgba(255,255,255,.15);color:#fffffe;}
+  .map-btn.google{background:rgba(66,133,244,.15);border:1px solid rgba(66,133,244,.3);color:#93bbfd;}
+  .map-btn.google:hover{background:rgba(66,133,244,.25);color:#bbd3ff;}
+
+  /* Modal info rows */
+  .info-rows{display:flex;flex-direction:column;gap:8px;}
+  .info-row{display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,.04);border-radius:10px;padding:10px 12px;}
+  .info-row-icon{font-size:1rem;flex-shrink:0;margin-top:1px;}
+  .info-row-label{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.06em;}
+  .info-row-value{font-size:.85rem;color:#fffffe;margin-top:2px;line-height:1.4;}
+
+  /* Steps */
+  .steps{list-style:none;padding:0;}
+  .step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+  .step:last-child{border-bottom:none;}
+  .step-num{width:26px;height:26px;border-radius:50%;background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.3);color:#7dd3fc;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+  .step-title{font-size:.88rem;font-weight:600;color:#fffffe;}
+  .step-desc{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:3px;line-height:1.4;}
+
+  /* Route diagram */
+  .route-diagram{display:flex;align-items:center;padding:14px 0;overflow-x:auto;}
+  .route-stop{display:flex;flex-direction:column;align-items:center;min-width:80px;}
+  .route-stop-dot{width:12px;height:12px;border-radius:50%;border:2px solid #7dd3fc;background:#0f0e17;}
+  .route-stop-dot.start{background:#7dd3fc;}
+  .route-stop-dot.end{background:#34d399;border-color:#34d399;}
+  .route-stop-name{font-size:.7rem;font-weight:600;color:rgba(255,255,255,.7);margin-top:6px;text-align:center;}
+  .route-stop-line{font-size:.62rem;color:rgba(255,255,255,.35);margin-top:2px;}
+
+  /* Warning box */
+  .warn-box{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:10px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;}
+  .warn-icon{font-size:.9rem;flex-shrink:0;}
+  .warn-text{font-size:.8rem;color:rgba(251,191,36,.9);line-height:1.45;}
+
+  /* Restaurant list */
+  .restaurant-list{display:flex;flex-direction:column;gap:10px;}
+  .restaurant-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:13px 15px;}
+  .restaurant-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:5px;}
+  .restaurant-emoji{font-size:1.3rem;flex-shrink:0;line-height:1;}
+  .restaurant-name{font-size:.92rem;font-weight:600;color:#fffffe;}
+  .restaurant-tags{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:2px;}
+  .restaurant-desc{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.4;margin-bottom:10px;}
+  .restaurant-maps{display:flex;gap:8px;flex-wrap:wrap;}
+  .restaurant-dist{font-size:.72rem;color:rgba(56,189,248,.8);background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.15);border-radius:6px;padding:4px 9px;display:inline-flex;align-items:center;gap:4px;margin-bottom:8px;}
+  .modal-bottom-pad{height:20px;}
+</style>
+</head>
+<body>
+
+<!-- ═══ MODAL ═══ -->
+<div id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-subtitle" id="modal-subtitle"></div>
+      </div>
+      <button id="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-map-wrap" id="modal-map-wrap" style="display:none" onclick="openMapExternal()">
+      <iframe id="modal-map" src="" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" loading="lazy"></iframe>
+      <div class="map-click-overlay"><div class="map-click-hint">Kliknij, aby otworzyć →</div></div>
+    </div>
+    <div class="modal-map-buttons" id="modal-map-buttons" style="display:none">
+      <a id="modal-apple-link" href="#" target="_blank" rel="noopener" class="map-btn apple">🍎 Apple Maps</a>
+      <a id="modal-google-link" href="#" target="_blank" rel="noopener" class="map-btn google">🗺️ Google Maps</a>
+    </div>
+    <div class="modal-bottom-pad"></div>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <svg class="hero-skyline" viewBox="0 0 1200 90" fill="white" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+    <rect x="0" y="85" width="1200" height="5"/>
+    <ellipse cx="300" cy="48" rx="55" ry="30"/><rect x="255" y="48" width="90" height="37"/>
+    <rect x="275" y="30" width="12" height="22"/><rect x="313" y="30" width="12" height="22"/>
+    <rect x="270" y="10" width="6" height="40"/><polygon points="273,5 270,15 276,15"/>
+    <rect x="324" y="10" width="6" height="40"/><polygon points="327,5 324,15 330,15"/>
+    <ellipse cx="550" cy="52" rx="48" ry="26"/><rect x="510" y="52" width="80" height="33"/>
+    <rect x="526" y="38" width="8" height="18"/><rect x="556" y="38" width="8" height="18"/>
+    <rect x="512" y="20" width="5" height="38"/><polygon points="514.5,15 511,22 518,22"/>
+    <rect x="483" y="26" width="5" height="32"/><polygon points="485.5,21 482,28 489,28"/>
+    <rect x="583" y="20" width="5" height="38"/><polygon points="585.5,15 582,22 589,22"/>
+    <rect x="612" y="26" width="5" height="32"/><polygon points="614.5,21 611,28 618,28"/>
+    <rect x="800" y="30" width="22" height="55"/><ellipse cx="811" cy="30" rx="14" ry="8"/><polygon points="811,16 804,30 818,30"/>
+    <rect x="940" y="5" width="10" height="80"/><rect x="1060" y="5" width="10" height="80"/>
+    <rect x="100" y="55" width="20" height="30"/><rect x="130" y="60" width="15" height="25"/><rect x="155" y="50" width="25" height="35"/>
+    <rect x="700" y="58" width="18" height="27"/><rect x="730" y="52" width="22" height="33"/><rect x="760" y="60" width="14" height="25"/>
+    <rect x="860" y="55" width="20" height="30"/><rect x="890" y="48" width="16" height="37"/>
+    <rect x="1100" y="55" width="18" height="30"/><rect x="1130" y="60" width="25" height="25"/>
+  </svg>
+  <h1>STAMBUŁ</h1>
+  <p class="hero-sub">Plan weekendowy · Czerwiec 2026</p>
+  <div class="hero-badge">✈️ &nbsp;IST · AHC Taksim Hotel · 3 dni</div>
+</div>
+
+<div class="container">
+
+<!-- ═══ PIĄTEK ═══ -->
+<div class="day-header">
+  <div class="day-pill friday">Piątek</div>
+  <div class="day-title">Przylot + Start</div>
+  <div class="day-divider"></div>
+</div>
+<div class="timeline">
+
+  <div class="tl-item">
+    <div class="tl-card transport clickable" onclick="openModal('landing')">
+      <div class="tl-time">20:35</div>
+      <div class="tl-title"><span class="tl-icon">✈️</span> Lądowanie IST</div>
+      <div class="tl-desc">Wyjście z lotniska: ok. 21:30–22:00</div>
+      <div style="margin-top:10px">
+        <div class="transport-row">
+          <span class="transport-stop">M11</span><span class="transport-arrow">→</span>
+          <span class="transport-stop">Gayrettepe</span><span class="transport-arrow">→</span>
+          <span class="transport-stop">M2</span><span class="transport-arrow">→</span>
+          <span class="transport-stop">Taksim</span>
+          <span style="font-size:.8rem;color:rgba(255,255,255,.4)">+ spacer</span>
+        </div>
+        <div class="transport-meta">⏱ 60–75 min &nbsp;·&nbsp; 💳 karta zbliżeniowa</div>
+      </div>
+      <div class="tap-hint">👆 Kliknij po wskazówki + mapę lotniska</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-time">23:00</div>
+      <div class="tl-title"><span class="tl-icon">🏨</span> Check-in · AHC Taksim Hotel</div>
+    </div>
+  </div>
+
+  <div class="tl-item night">
+    <div class="tl-card night">
+      <div class="tl-time">23:15</div>
+      <div class="tl-title"><span class="tl-icon">🍺</span> Jedzenie + Piwo</div>
+      <div class="section-label">Popularne opcje</div>
+      <div class="chips">
+        <span class="chip gold clickable" onclick="openModal('durumzade')">🥙 Dürümzade ↗</span>
+        <span class="chip gold clickable" onclick="openModal('zubeyir')">🔥 Zübeyir Ocakbaşı ↗</span>
+        <span class="chip purple clickable" onclick="openModal('nevizade')">🍻 Nevizade ↗</span>
+      </div>
+      <div onclick="openModal('dinner_friday')" class="see-all-btn">🍽️ Zobacz wszystkie opcje restauracji (6+) →</div>
+      <div class="info-note">Żywa atmosfera nawet późno w nocy – idealne na powitanie Stambułu</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ SOBOTA ═══ -->
+<div class="day-header">
+  <div class="day-pill saturday">Sobota</div>
+  <div class="day-title">Zwiedzanie + Nocne Życie</div>
+  <div class="day-divider"></div>
+</div>
+<div class="timeline">
+
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-time">09:00</div>
+      <div class="tl-title"><span class="tl-icon">🌅</span> Wyjście z hotelu</div>
+      <div class="tl-desc">Śniadanie w hotelu</div>
+    </div>
+  </div>
+
+  <div class="tl-item highlight">
+    <div class="tl-card highlight clickable" onclick="openModal('cistern')">
+      <div class="tl-time">09:30 – 10:45</div>
+      <div class="tl-title"><span class="tl-icon">💧</span> Cysterna Bazyliki <span class="chip green" style="font-size:.68rem;padding:2px 9px">★ Must-see</span></div>
+      <div class="tl-desc">Najlepszy moment dnia – mało turystów, magiczne oświetlenie</div>
+      <div class="tap-hint">👆 Kliknij po mapę i wskazówki</div>
+    </div>
+  </div>
+
+  <div class="tl-item highlight">
+    <div class="tl-card highlight clickable" onclick="openModal('hagiasophia')">
+      <div class="tl-time">11:00 – 12:15</div>
+      <div class="tl-title"><span class="tl-icon">🕌</span> Hagia Sophia</div>
+      <div class="tl-desc">Możliwe kolejki, ale wciąż do przejścia</div>
+      <div class="tap-hint">👆 Kliknij po mapę i wskazówki</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card clickable" onclick="openModal('bluemosque')">
+      <div class="tl-time">12:15 – 13:00</div>
+      <div class="tl-title"><span class="tl-icon">🕌</span> Błękitny Meczet</div>
+      <div class="chips" style="margin-top:8px"><span class="chip green">Wejście darmowe</span></div>
+      <div class="tap-hint">👆 Kliknij po mapę i wskazówki</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-time">13:15 – 14:15</div>
+      <div class="tl-title"><span class="tl-icon">🍽️</span> Lunch – Sultanahmet</div>
+      <div class="chips" style="margin-top:8px">
+        <span class="chip orange clickable" onclick="openModal('kofteci')">🥩 Tarihi Sultanahmet Köftecisi ↗</span>
+        <span class="chip orange clickable" onclick="openModal('matbah')">🍴 Matbah Restaurant ↗</span>
+      </div>
+      <div onclick="openModal('lunch_saturday')" class="see-all-btn">🍽️ Zobacz wszystkie opcje w Sultanahmet (6+) →</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card transport">
+      <div class="tl-time">14:30 – 15:00</div>
+      <div class="tl-title"><span class="tl-icon">🚶</span> Dojście do Eminönü</div>
+    </div>
+  </div>
+
+  <div class="tl-item highlight">
+    <div class="tl-card highlight clickable" onclick="openModal('ferry_bosphorus')">
+      <div class="tl-time">15:00 – 15:30</div>
+      <div class="tl-title"><span class="tl-icon">⛴️</span> Prom Bosfor → Kadıköy</div>
+      <div class="tl-desc">Şehir Hatları · Widoki + przeprawa Europa → Azja</div>
+      <div class="tap-hint">👆 Kliknij po trasę promu + mapę</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card clickable" onclick="openModal('kadikoy')">
+      <div class="tl-time">15:30 – 17:00</div>
+      <div class="tl-title"><span class="tl-icon">🌍</span> Kadıköy <span class="chip blue" style="font-size:.68rem;padding:2px 9px">AZJA</span></div>
+      <div class="tl-desc">Spacer, jedzenie, chill – azjatycka strona Stambułu</div>
+      <div class="tap-hint">👆 Kliknij po mapę dzielnicy</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card transport clickable" onclick="openModal('ferry_return')">
+      <div class="tl-time">17:00 – 17:30</div>
+      <div class="tl-title"><span class="tl-icon">⛴️</span> Prom powrotny → Karaköy</div>
+      <div class="tap-hint">👆 Kliknij po trasę + mapę</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card transport">
+      <div class="tl-time">17:30 – 18:00</div>
+      <div class="tl-title"><span class="tl-icon">🏨</span> Powrót do hotelu</div>
+      <div class="transport-row" style="margin-top:8px">
+        <span class="transport-stop">Karaköy</span><span class="transport-arrow">→</span>
+        <span class="transport-stop">Taksim</span>
+        <span style="font-size:.78rem;color:rgba(255,255,255,.4)">metro lub spacer</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-time">18:00 – 21:00</div>
+      <div class="tl-title"><span class="tl-icon">🛁</span> Odpoczynek</div>
+      <div class="tl-desc">Prysznic · reset · przygotowanie na noc</div>
+    </div>
+  </div>
+
+  <div class="tl-item night">
+    <div class="tl-card night">
+      <div class="tl-time">21:00</div>
+      <div class="tl-title"><span class="tl-icon">🌙</span> Nocne życie – wybierz opcję</div>
+      <div class="options-grid" style="margin-top:14px">
+        <div class="option-card active" onclick="openModal('nevizade_night')">
+          <div class="option-num">Opcja 1</div>
+          <div class="option-name">🍻 Nevizade / Taksim</div>
+          <div class="option-desc">Dużo barów, piwo Efes, bardzo żywa atmosfera</div>
+        </div>
+        <div class="option-card" onclick="openModal('karakoy_night')">
+          <div class="option-num">Opcja 2</div>
+          <div class="option-name">🍸 Karaköy</div>
+          <div class="option-desc">Bardziej „stylowe" bary, mniej chaosu niż Taksim</div>
+        </div>
+        <div class="option-card" onclick="openModal('360bar')">
+          <div class="option-num">Opcja 3</div>
+          <div class="option-name">🌆 Rooftop 360 Istanbul</div>
+          <div class="option-desc">Widok na całe miasto, drinki, night skyline</div>
+        </div>
+      </div>
+      <div class="tl-desc" style="margin-top:10px">Powrót: spacer lub taxi (5–15 min)</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ NIEDZIELA ═══ -->
+<div class="day-header">
+  <div class="day-pill sunday">Niedziela</div>
+  <div class="day-title">Bazary + Wylot</div>
+  <div class="day-divider"></div>
+</div>
+<div class="timeline">
+
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-time">11:00</div>
+      <div class="tl-title"><span class="tl-icon">🏨</span> Wyjście z hotelu</div>
+      <div class="tl-desc">Trochę wcześniej – żeby zdążyć na wszystko</div>
+    </div>
+  </div>
+
+  <div class="tl-item highlight">
+    <div class="tl-card highlight clickable" onclick="openModal('grandbazaar')">
+      <div class="tl-time">11:30 – 12:30</div>
+      <div class="tl-title"><span class="tl-icon">🏪</span> Grand Bazaar <span style="font-size:.72rem;color:rgba(255,255,255,.35);font-weight:400">(1h)</span></div>
+      <div class="chips" style="margin-top:8px">
+        <span class="chip gold">🤝 Targowanie</span>
+        <span class="chip">🧿 Pamiątki</span>
+        <span class="chip">🕌 Klimat</span>
+      </div>
+      <div class="tap-hint">👆 Kliknij po mapę i wskazówki</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card clickable" onclick="openModal('spicebazaar')">
+      <div class="tl-time">12:30 – 13:15</div>
+      <div class="tl-title"><span class="tl-icon">🌶️</span> Spice Bazaar <span style="font-size:.72rem;color:rgba(255,255,255,.35);font-weight:400">(45 min)</span></div>
+      <div class="chips" style="margin-top:8px">
+        <span class="chip orange">Przyprawy</span>
+        <span class="chip orange">Lokum</span>
+        <span class="chip orange">Herbata</span>
+      </div>
+      <div class="tap-hint">👆 Kliknij po mapę i wskazówki</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-time">13:15 – 14:45</div>
+      <div class="tl-title"><span class="tl-icon">🍽️</span> Ostatni lunch</div>
+      <div onclick="openModal('lunch_sunday')" class="see-all-btn">🍽️ Zobacz opcje w okolicy Eminönü (6+) →</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-time">14:45 – 16:00</div>
+      <div class="tl-title"><span class="tl-icon">🏨</span> Powrót do hotelu</div>
+      <div class="tl-desc">Odbiór bagażu · odpoczynek · pakowanie</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-card transport clickable" onclick="openModal('airport_departure')">
+      <div class="tl-time">16:30</div>
+      <div class="tl-title"><span class="tl-icon">✈️</span> Wyjazd na lotnisko</div>
+      <div class="transport-row" style="margin-top:8px">
+        <span class="transport-stop">Taksim</span><span class="transport-arrow">→</span>
+        <span class="transport-stop">M2</span><span class="transport-arrow">→</span>
+        <span class="transport-stop">Gayrettepe</span><span class="transport-arrow">→</span>
+        <span class="transport-stop">M11</span><span class="transport-arrow">→</span>
+        <span class="transport-stop">IST</span>
+      </div>
+      <div class="transport-meta">⏱ 70–90 min &nbsp;·&nbsp; 💳 karta zbliżeniowa &nbsp;·&nbsp; 🛬 Na lotnisku ~18:00</div>
+      <div class="tap-hint">👆 Kliknij po wskazówki</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BUDŻET -->
+<div class="budget-section">
+  <div class="budget-title">💰 Budżet na osobę</div>
+  <div class="budget-grid">
+    <div class="budget-item"><div class="budget-label">🚇 Transport</div><div class="budget-value">10–20 €</div></div>
+    <div class="budget-item"><div class="budget-label">🏛️ Atrakcje</div><div class="budget-value">65–85 €</div></div>
+    <div class="budget-item"><div class="budget-label">🍽️ Jedzenie</div><div class="budget-value">70–120 €</div></div>
+    <div class="budget-item"><div class="budget-label">🍻 Nocne życie</div><div class="budget-value">30–80 €</div></div>
+  </div>
+  <div class="budget-total">
+    <div class="budget-total-label">RAZEM / osoba</div>
+    <div class="budget-total-value">180–300 €</div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  AHC Taksim Hotel · Istanbul · Czerwiec 2026<br><br>
+  Wyjazd <strong>Kuby</strong>, <strong>Maćka</strong> i <strong>Czarka</strong> ✈️
+</div>
+
+<script>
+// ─── helpers ──────────────────────────────────────────────────────────
+function osmEmbed(lat, lon, d) {
+  d = d || 0.012;
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${lon-d},${lat-d*.7},${lon+d},${lat+d*.7}&layer=mapnik&marker=${lat},${lon}`;
+}
+function googleMapsLink(lat, lon) {
+  return `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+}
+function appleMapsLink(lat, lon, name) {
+  return `https://maps.apple.com/?ll=${lat},${lon}&q=${encodeURIComponent(name || '')}`;
+}
+
+// ─── distance helpers ─────────────────────────────────────────────────
+function calcDist(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const φ1 = lat1*Math.PI/180, φ2 = lat2*Math.PI/180;
+  const Δφ = (lat2-lat1)*Math.PI/180, Δλ = (lon2-lon1)*Math.PI/180;
+  const a = Math.sin(Δφ/2)**2 + Math.cos(φ1)*Math.cos(φ2)*Math.sin(Δλ/2)**2;
+  return Math.round(2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))*1.35);
+}
+function walkMins(m) { return Math.max(1, Math.round(m/80)); }
+function distBadge(m, fromName) {
+  const d = m < 1000 ? `${m} m` : `${(m/1000).toFixed(1)} km`;
+  return `<span class="restaurant-dist">🚶 ${d} · ~${walkMins(m)} min od ${fromName}</span>`;
+}
+
+// ─── restaurant list renderer ─────────────────────────────────────────
+function renderRestaurantList(restaurants, fromLat, fromLon, fromName) {
+  return `<div class="restaurant-list">${restaurants.map(r => {
+    const dist = calcDist(fromLat, fromLon, r.lat, r.lon);
+    return `
+      <div class="restaurant-item">
+        <div class="restaurant-header">
+          <span class="restaurant-emoji">${r.emoji}</span>
+          <div><div class="restaurant-name">${r.name}</div><div class="restaurant-tags">${r.tags}</div></div>
+        </div>
+        <div class="restaurant-desc">${r.desc}</div>
+        ${distBadge(dist, fromName)}
+        <div class="restaurant-maps">
+          <a href="${appleMapsLink(r.lat,r.lon,r.name)}" target="_blank" rel="noopener" class="map-btn apple">🍎 Apple Maps</a>
+          <a href="${googleMapsLink(r.lat,r.lon)}" target="_blank" rel="noopener" class="map-btn google">🗺️ Google Maps</a>
+        </div>
+      </div>`;
+  }).join('')}</div>`;
+}
+
+// ─── current modal lat/lon (for map click) ────────────────────────────
+let _currentLat = null, _currentLon = null, _currentName = '';
+
+function openMapExternal() {
+  if (_currentLat) window.open(googleMapsLink(_currentLat, _currentLon), '_blank');
+}
+
+// ─── modal data ───────────────────────────────────────────────────────
+const MODALS = {
+
+  landing: {
+    title: '✈️ Dojazd z lotniska IST',
+    subtitle: 'Nowe lotnisko Istanbul (IST) · Arnavutköy',
+    lat: 41.2753, lon: 28.7519,
+    body: `
+      <div class="warn-box"><span class="warn-icon">⚠️</span><span class="warn-text">Nowe IST jest DUŻO większe niż Sabiha – dolicz czas na przejście przez terminal i odbiór bagażu.</span></div>
+      <ol class="steps">
+        <li class="step"><span class="step-num">1</span><div><div class="step-title">Stacja metra M11 – <em>Havalimanı</em></div><div class="step-desc">Wyjdź z przylotów (Arrivals), zejdź na poziom -2. Stacja jest bezpośrednio pod terminalem.</div></div></li>
+        <li class="step"><span class="step-num">2</span><div><div class="step-title">Jedź do <em>Gayrettepe</em> (ok. 38 min)</div><div class="step-desc">Zbliżeniowa karta płatnicza działa jak bilet – przyłóż przy bramce, tak samo jak w Polsce. Nie potrzebujesz żadnej specjalnej karty turystycznej.</div></div></li>
+        <li class="step"><span class="step-num">3</span><div><div class="step-title">Przesiadka na M2 → <em>Taksim</em></div><div class="step-desc">Na Gayrettepe zmień na metro M2 (kierunek Hacıosman). Do Taksim: 2 stacje, ~5 min.</div></div></li>
+        <li class="step"><span class="step-num">4</span><div><div class="step-title">Spacer do AHC Taksim Hotel (~10 min)</div><div class="step-desc">Hotel jest tuż przy Placu Taksim – trudno zgubić.</div></div></li>
+      </ol>
+      <div class="info-rows" style="margin-top:12px">
+        <div class="info-row"><span class="info-row-icon">💳</span><div><div class="info-row-label">Płatność</div><div class="info-row-value">Zwykła karta zbliżeniowa (Visa/Mastercard) działa bezpośrednio przy bramkach metra. Cena identyczna jak gotówką.</div></div></div>
+        <div class="info-row"><span class="info-row-icon">⏱️</span><div><div class="info-row-label">Czas łączny</div><div class="info-row-value">60–75 minut od lądowania</div></div></div>
+        <div class="info-row"><span class="info-row-icon">🚕</span><div><div class="info-row-label">Taxi / Uber</div><div class="info-row-value">ok. 600–900 TRY (~20–30 €), 45–70 min (korki). Unikaj po przylocie.</div></div></div>
+      </div>`
+  },
+
+  airport_departure: {
+    title: '✈️ Powrót na lotnisko IST',
+    subtitle: 'Wyjazd ok. 16:30 · Lotnisko ~18:00',
+    lat: 41.2753, lon: 28.7519,
+    body: `
+      <ol class="steps">
+        <li class="step"><span class="step-num">1</span><div><div class="step-title">Metro M2 z <em>Taksim</em> → <em>Gayrettepe</em></div><div class="step-desc">Kierunek Yenikapı. Wysiądź po 2 stacjach (~5 min). Przyłóż kartę zbliżeniową przy bramce.</div></div></li>
+        <li class="step"><span class="step-num">2</span><div><div class="step-title">Przesiadka na M11 → <em>Havalimanı (IST)</em></div><div class="step-desc">Ostatnia stacja to lotnisko. Jazda ok. 38 min, nie da się pomylić.</div></div></li>
+        <li class="step"><span class="step-num">3</span><div><div class="step-title">Terminal i odprawa</div><div class="step-desc">IST jest ogromne – dolicz 30–45 min na check-in, kontrolę i dojście do bramki. Wylotem o 16:30 masz komfortowy bufor.</div></div></li>
+      </ol>
+      <div class="info-rows" style="margin-top:12px">
+        <div class="info-row"><span class="info-row-icon">💳</span><div><div class="info-row-label">Płatność</div><div class="info-row-value">Karta zbliżeniowa przy bramce metra – bez gotówki, bez żetonów.</div></div></div>
+        <div class="info-row"><span class="info-row-icon">✅</span><div><div class="info-row-label">Wskazówka</div><div class="info-row-value">Wyjdź o 16:30 – masz komfortowy bufor na korki metra i kolejki na lotnisku.</div></div></div>
+      </div>`
+  },
+
+  durumzade: {
+    title: '🥙 Dürümzade',
+    subtitle: 'Kalyoncu Kulluk Cd. No:3, Beyoğlu',
+    lat: 41.0330, lon: 28.9768,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">🔥</span><div><div class="info-row-label">Specjalność</div><div class="info-row-value">Dürüm z mięsem z rożna – kultowe miejsce polecane przez Anthony'ego Bourdaina. Prosto i genialnie.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🕐</span><div><div class="info-row-label">Godziny</div><div class="info-row-value">Czynne do późnej nocy, idealne po przylocie</div></div></div>
+      <div class="info-row"><span class="info-row-icon">💸</span><div><div class="info-row-label">Cena</div><div class="info-row-value">~150–250 TRY / os.</div></div></div>
+    </div>`
+  },
+
+  zubeyir: {
+    title: '🔥 Zübeyir Ocakbaşı',
+    subtitle: 'Bekar Sk. No:28, Beyoğlu',
+    lat: 41.0355, lon: 28.9765,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">🥩</span><div><div class="info-row-label">Specjalność</div><div class="info-row-value">Tradycyjny ocakbaşı – grillowane mięso przy otwartym ogniu. Szef griluje przy twoim stoliku. Legendarny adana kebab.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">⚠️</span><div><div class="info-row-label">Uwaga</div><div class="info-row-value">Bardzo popularne – możliwa kolejka. Warto przyjść wcześniej lub na późną kolację (~23:00).</div></div></div>
+      <div class="info-row"><span class="info-row-icon">💸</span><div><div class="info-row-label">Cena</div><div class="info-row-value">~400–700 TRY / os.</div></div></div>
+    </div>`
+  },
+
+  nevizade: {
+    title: '🍻 Nevizade Sokak',
+    subtitle: 'Nevizade Sk, Beyoğlu – ulica barów',
+    lat: 41.0320, lon: 28.9793,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">🗺️</span><div><div class="info-row-label">Dojście</div><div class="info-row-value">5 min z Taksim przez İstiklal Cd. Skręć przed Galatasaray Lisesi – szukaj uliczki z flagami barów.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🍺</span><div><div class="info-row-label">Co pić</div><div class="info-row-value">Efes (lokalne pilsner), rakı z wodą i lodem (tradycja), Bomonti (premium turecki)</div></div></div>
+      <div class="info-row"><span class="info-row-icon">💸</span><div><div class="info-row-label">Ceny</div><div class="info-row-value">Piwo: 80–150 TRY. Meze: 100–200 TRY / porcja. Wieczór: ~500–800 TRY / os.</div></div></div>
+    </div>`
+  },
+
+  dinner_friday: {
+    title: '🍽️ Gdzie jeść w piątek w nocy',
+    subtitle: 'Okolice Taksim i Beyoğlu · czynne do późna',
+    fromLat: 41.0368, fromLon: 28.9848, fromName: 'AHC Taksim Hotel',
+    restaurants: [
+      {emoji:'🥙', name:'Dürümzade', tags:'Kebab · Beyoğlu · ~150–250 TRY', desc:'Kultowy dürüm polecany przez Bourdaina. Czynne do późnej nocy.', lat:41.0330, lon:28.9768},
+      {emoji:'🔥', name:'Zübeyir Ocakbaşı', tags:'Ocakbaşı · Beyoğlu · ~400–700 TRY', desc:'Tradycyjne mięso z rożna przy otwartym ogniu. Legendarny adana kebab.', lat:41.0355, lon:28.9765},
+      {emoji:'🍖', name:'Hamdi Restaurant', tags:'Rooftop kebab · Eminönü · ~350–600 TRY', desc:'Taras z widokiem na Złoty Róg. Świetny lahmacun i pide. Czynne do 23:00.', lat:41.0183, lon:28.9733},
+      {emoji:'🥩', name:'Günaydın Et Mangal', tags:'Premium steak & kebab · Beyoğlu · ~500–900 TRY', desc:'Najlepsza wołowina w Stambule. Nowoczesne podejście do tureckiego grilla.', lat:41.0307, lon:28.9763},
+      {emoji:'🧆', name:'Köfteci Ramiz', tags:'Köfte · Taksim · ~200–350 TRY', desc:'Klasyczne tureckie klopsiki z sosem pomidorowym. Szybko, tanio, bez formalności.', lat:41.0360, lon:28.9840},
+      {emoji:'🐟', name:'Karaköy Balık Ekmek', tags:'Ryba w bułce · Karaköy · ~80–120 TRY', desc:'Legendarne kanapki z grillowaną rybą z łodzi przy nabrzeżu. Idealne na lekką późną kolację.', lat:41.0238, lon:28.9735},
+    ]
+  },
+
+  cistern: {
+    title: '💧 Cysterna Bazyliki',
+    subtitle: 'Yerebatan Cd. 1/3, Sultanahmet',
+    lat: 41.0085, lon: 28.9776,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">🎟️</span><div><div class="info-row-label">Bilety</div><div class="info-row-value">ok. 15–20 € / os. Kup online wcześniej – mniejsza kolejka.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">⏰</span><div><div class="info-row-label">Godziny</div><div class="info-row-value">Codziennie 09:00–19:00 (ostatnie wejście 18:00)</div></div></div>
+      <div class="info-row"><span class="info-row-icon">⭐</span><div><div class="info-row-label">Dlaczego rano?</div><div class="info-row-value">Po 11:00 tłumy rosną drastycznie. O 9:30 masz przestrzeń i doskonałe warunki do zdjęć.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">📸</span><div><div class="info-row-label">Nie przegap</div><div class="info-row-value">Głowa Meduzy w lewej części cysterny – słynna kolumna na odwróconej głowie.</div></div></div>
+    </div>`
+  },
+
+  hagiasophia: {
+    title: '🕌 Hagia Sophia',
+    subtitle: 'Ayasofya Meydanı, Sultanahmet',
+    lat: 41.0086, lon: 28.9800,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">🎟️</span><div><div class="info-row-label">Wejście</div><div class="info-row-value">Bezpłatne (meczet). Wejście od strony zachodniej (główne drzwi).</div></div></div>
+      <div class="info-row"><span class="info-row-icon">👗</span><div><div class="info-row-label">Strój obowiązkowy</div><div class="info-row-value">Zakryte ramiona i nogi. Kobiety zakrywają głowę. Chusty dostępne przy wejściu za darmo.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">⏰</span><div><div class="info-row-label">Godziny</div><div class="info-row-value">09:00–17:00 · Zamknięta podczas modlitwy (~5 razy dziennie, ~30 min przerwy)</div></div></div>
+      <div class="info-row"><span class="info-row-icon">👁️</span><div><div class="info-row-label">Nie przegap</div><div class="info-row-value">Mozaika Deesis na górnej galerii – jedna z najpiękniejszych mozaik bizantyjskich na świecie.</div></div></div>
+    </div>`
+  },
+
+  bluemosque: {
+    title: '🕌 Błękitny Meczet',
+    subtitle: 'Sultanahmet Meydanı No:7',
+    lat: 41.0054, lon: 28.9768,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">🎟️</span><div><div class="info-row-label">Wejście</div><div class="info-row-value">Całkowicie darmowe. Wejście dla turystów przez specjalną bramkę od strony Hagia Sophii – nie przez główne drzwi.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">👗</span><div><div class="info-row-label">Strój</div><div class="info-row-value">Zakryte nogi i ramiona, kobiety zakrywają głowę. Buty zostawiasz przy wejściu.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">💙</span><div><div class="info-row-label">Skąd nazwa?</div><div class="info-row-value">Ponad 20 000 niebieskich kafli İznik w kopule. Jedyny meczet w Stambule z 6 minaretami.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">⚠️</span><div><div class="info-row-label">Zamknięcia</div><div class="info-row-value">Zamknięty podczas 5 modlitw dziennie (~20–30 min każda).</div></div></div>
+    </div>`
+  },
+
+  kofteci: {
+    title: '🥩 Tarihi Sultanahmet Köftecisi',
+    subtitle: 'Divan Yolu Cd. No:12, Sultanahmet',
+    lat: 41.0075, lon: 28.9757,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">📜</span><div><div class="info-row-label">Historia</div><div class="info-row-value">Działa od 1920 roku. Legenda tureckiego köfte.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🍽️</span><div><div class="info-row-label">Zamów</div><div class="info-row-value">Köfte + piyaz (sałatka z fasoli) + ayran. Prosto, tanio, genialnie.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">💸</span><div><div class="info-row-label">Cena</div><div class="info-row-value">~200–300 TRY / os.</div></div></div>
+    </div>`
+  },
+
+  matbah: {
+    title: '🍴 Matbah Restaurant',
+    subtitle: 'Sultanahmet · Kuchnia ottomańska',
+    lat: 41.0082, lon: 28.9800,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">👑</span><div><div class="info-row-label">Klimat</div><div class="info-row-value">Przepisy z dawnych kuchni sułtańskich. Eleganckie miejsce w samym centrum.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🍽️</span><div><div class="info-row-label">Specjalności</div><div class="info-row-value">Hünkar beğendi (jagnięcina na pürée z bakłażana), böregi, desery osmańskie.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">💸</span><div><div class="info-row-label">Cena</div><div class="info-row-value">~500–900 TRY / os. – drożej, ale wyjątkowe doznanie</div></div></div>
+    </div>`
+  },
+
+  ferry_bosphorus: {
+    title: '⛴️ Prom Eminönü → Kadıköy',
+    subtitle: 'Şehir Hatları · Przeprawa przez Bosfor',
+    lat: 41.0174, lon: 28.9730,
+    body: `
+      <div style="margin-bottom:14px">
+        <div class="route-diagram">
+          <div class="route-stop"><div class="route-stop-dot start"></div><div class="route-stop-name">Eminönü</div><div class="route-stop-line">EUROPA</div></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;margin-top:-6px">
+            <div style="width:100%;height:2px;background:linear-gradient(to right,rgba(56,189,248,.3),rgba(56,189,248,.8),rgba(56,189,248,.3))"></div>
+            <div style="font-size:.65rem;color:rgba(56,189,248,.7);margin-top:6px">⛴️ ~30 min</div>
+          </div>
+          <div class="route-stop"><div class="route-stop-dot end"></div><div class="route-stop-name">Kadıköy</div><div class="route-stop-line">AZJA</div></div>
+        </div>
+      </div>
+      <div class="info-rows">
+        <div class="info-row"><span class="info-row-icon">💳</span><div><div class="info-row-label">Bilet</div><div class="info-row-value">Karta zbliżeniowa działa bezpośrednio przy bramce promu – identycznie jak w metrze.</div></div></div>
+        <div class="info-row"><span class="info-row-icon">🕐</span><div><div class="info-row-label">Kursowanie</div><div class="info-row-value">Co 15–30 min. Przybądź 10 min wcześniej.</div></div></div>
+        <div class="info-row"><span class="info-row-icon">📸</span><div><div class="info-row-label">Widoki</div><div class="info-row-value">Idź na górny pokład – jednoczesny widok na Hagia Sophia, Błękitny Meczet i Wieżę Galata.</div></div></div>
+      </div>`
+  },
+
+  ferry_return: {
+    title: '⛴️ Prom Kadıköy → Karaköy',
+    subtitle: 'Şehir Hatları · Powrót na europejski brzeg',
+    lat: 40.9934, lon: 29.0226,
+    body: `
+      <div style="margin-bottom:14px">
+        <div class="route-diagram">
+          <div class="route-stop"><div class="route-stop-dot start"></div><div class="route-stop-name">Kadıköy</div><div class="route-stop-line">AZJA</div></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;margin-top:-6px">
+            <div style="width:100%;height:2px;background:linear-gradient(to right,rgba(52,211,153,.3),rgba(52,211,153,.8),rgba(52,211,153,.3))"></div>
+            <div style="font-size:.65rem;color:rgba(52,211,153,.7);margin-top:6px">⛴️ ~25 min</div>
+          </div>
+          <div class="route-stop"><div class="route-stop-dot end"></div><div class="route-stop-name">Karaköy</div><div class="route-stop-line">EUROPA</div></div>
+        </div>
+      </div>
+      <div class="info-rows">
+        <div class="info-row"><span class="info-row-icon">🚇</span><div><div class="info-row-label">Z Karaköy do hotelu</div><div class="info-row-value">Tramwaj T1 → Kabataş → Funicular F1 → Taksim (razem ~15 min). Lub spacer pod górę ~25 min.</div></div></div>
+        <div class="info-row"><span class="info-row-icon">☕</span><div><div class="info-row-label">Warto zatrzymać się</div><div class="info-row-value">Karaköy to świetna dzielnica kawiarni – idealna na kawę przed powrotem do hotelu.</div></div></div>
+      </div>`
+  },
+
+  kadikoy: {
+    title: '🌍 Kadıköy',
+    subtitle: 'Azjatycka dzielnica Stambułu',
+    lat: 40.9934, lon: 29.0226,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">🛒</span><div><div class="info-row-label">Targ Kadıköy</div><div class="info-row-value">Zaraz za przystankiem – świeże owoce, warzywa, oliwki, sery, uliczne jedzenie. Zupełnie inne tempo niż centrum.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🍺</span><div><div class="info-row-label">Kadde Sokak (Bar Street)</div><div class="info-row-value">Odpowiednik Nevizade po azjatyckiej stronie – mniej turystyczna, bardziej lokalna atmosfera.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🧆</span><div><div class="info-row-label">Jedzenie na ulicy</div><div class="info-row-value">Spróbuj midye dolma (faszerowane mule) przy nabrzeżu – 5–10 TRY / sztuka.</div></div></div>
+    </div>`
+  },
+
+  nevizade_night: {
+    title: '🍻 Nevizade Sokak – nocne życie',
+    subtitle: 'Nevizade Sk, Beyoğlu',
+    lat: 41.0320, lon: 28.9793,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">🗺️</span><div><div class="info-row-label">Dojście</div><div class="info-row-value">5 min z Taksim przez İstiklal Cd. Skręć w lewo tuż przed Galatasaray Lisesi.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🍺</span><div><div class="info-row-label">Co pić</div><div class="info-row-value">Efes, rakı z lodem, Bomonti. Unikaj drogich koktajli – przepłacisz.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🌙</span><div><div class="info-row-label">Najlepiej po</div><div class="info-row-value">23:00 – bary otwarte do 3–4 w nocy. Atmosfera kręci się do końca.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">💸</span><div><div class="info-row-label">Ceny</div><div class="info-row-value">Piwo: 80–150 TRY. Wieczór: ~500–800 TRY / os.</div></div></div>
+    </div>`
+  },
+
+  karakoy_night: {
+    title: '🍸 Karaköy – bary',
+    subtitle: 'Dzielnica Karaköy, Beyoğlu',
+    lat: 41.0238, lon: 28.9767,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">🍸</span><div><div class="info-row-label">Klimat</div><div class="info-row-value">Craft, koktajlowe, designerskie. Mniej turystów, bardziej stambulska bohema i artyści.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">📍</span><div><div class="info-row-label">Polecane</div><div class="info-row-value">Ara Bar, Bina Karaköy, Klein – wszystkie w promieniu kilku ulic. Można chodzić piechotą.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🌙</span><div><div class="info-row-label">Bonus</div><div class="info-row-value">Nocny widok na Wieżę Galata z ulicy Banker Cd. – warto zrobić zdjęcie.</div></div></div>
+    </div>`
+  },
+
+  '360bar': {
+    title: '🌆 360 Istanbul Rooftop Bar',
+    subtitle: 'İstiklal Cd. No:163, Beyoğlu (8. piętro)',
+    lat: 41.0309, lon: 28.9770,
+    body: `
+      <div class="warn-box"><span class="warn-icon">📞</span><span class="warn-text">Rezerwacja bardzo zalecana w weekendy – bez rezerwacji możesz nie wejść.</span></div>
+      <div class="info-rows">
+        <div class="info-row"><span class="info-row-icon">🌇</span><div><div class="info-row-label">Widok</div><div class="info-row-value">360° panorama: Bosfor, Hagia Sophia, Wieża Dziewicy, Galata. Spektakularne o zachodzie i w nocy.</div></div></div>
+        <div class="info-row"><span class="info-row-icon">👔</span><div><div class="info-row-label">Dress code</div><div class="info-row-value">Smart casual – bez klapek i szortów.</div></div></div>
+        <div class="info-row"><span class="info-row-icon">💸</span><div><div class="info-row-label">Ceny</div><div class="info-row-value">Koktajl: 300–600 TRY. Drogo – ale widok robi robotę.</div></div></div>
+      </div>`
+  },
+
+  grandbazaar: {
+    title: '🏪 Wielki Bazar (Kapalıçarşı)',
+    subtitle: 'Beyazıt, Fatih',
+    lat: 41.0106, lon: 28.9680,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">⏰</span><div><div class="info-row-label">Godziny (niedziela)</div><div class="info-row-value">Czynny: 09:00–19:00 ✅</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🚇</span><div><div class="info-row-label">Dojście</div><div class="info-row-value">Tramwaj T1 → Beyazıt-Kapalıçarşı. Główne wejście od Beyazıt Meydanı.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🤝</span><div><div class="info-row-label">Targowanie</div><div class="info-row-value">Zawsze targuj – zacznij od 40% podanej ceny. „Teşekkürler" + odejście często kończy się lepszą ofertą.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">⚠️</span><div><div class="info-row-label">Uwaga</div><div class="info-row-value">66 ulic i ~4000 sklepów – zapamiętaj numer bramy wejściowej, łatwo się zgubić.</div></div></div>
+    </div>`
+  },
+
+  spicebazaar: {
+    title: '🌶️ Bazar Egipski (Mısır Çarşısı)',
+    subtitle: 'Eminönü, Fatih',
+    lat: 41.0167, lon: 28.9705,
+    body: `<div class="info-rows">
+      <div class="info-row"><span class="info-row-icon">⏰</span><div><div class="info-row-label">Godziny (niedziela)</div><div class="info-row-value">Czynny: 08:00–19:30 ✅</div></div></div>
+      <div class="info-row"><span class="info-row-icon">🛒</span><div><div class="info-row-label">Co kupić</div><div class="info-row-value">Lokum, herbata jabłkowa, czarna herbata, Za'atar, sumaк, suszony bakłażan. Najlepsze sklepy są dalej od wejścia.</div></div></div>
+      <div class="info-row"><span class="info-row-icon">💡</span><div><div class="info-row-label">Wskazówka</div><div class="info-row-value">Omijaj stragany przy wejściu – ceny 2× wyższe. Sklepy w głębi i w bocznych uliczkach są tańsze i lepsze.</div></div></div>
+    </div>`
+  },
+
+  lunch_saturday: {
+    title: '🍽️ Lunch w Sultanahmet',
+    subtitle: 'Okolice Hagia Sophii i Błękitnego Meczetu',
+    fromLat: 41.0054, fromLon: 28.9768, fromName: 'Błękitny Meczet',
+    restaurants: [
+      {emoji:'🥩', name:'Tarihi Sultanahmet Köftecisi', tags:'Köfte · Sultanahmet · ~200–300 TRY', desc:'Działa od 1920 r. Klasyczne köfte + piyaz + ayran. Kultowe i niezawodne.', lat:41.0075, lon:28.9757},
+      {emoji:'🍴', name:'Matbah Restaurant', tags:'Kuchnia ottomańska · Sultanahmet · ~500–900 TRY', desc:'Przepisy z kuchni sułtańskich. Hünkar beğendi, böregi, desery osmańskie.', lat:41.0082, lon:28.9800},
+      {emoji:'👑', name:'Deraliye Restaurant', tags:'Kuchnia imperatorska · Sultanahmet · ~600–1000 TRY', desc:'Odtworzone przepisy z pałaców Topkapı. Niepowtarzalne dania z XV–XIX w.', lat:41.0082, lon:28.9770},
+      {emoji:'🐟', name:'Balıkçı Sabahattin', tags:'Owoce morza · Cankurtaran · ~600–1000 TRY', desc:'Jeden z najlepszych rybnych w Stambule. Ogródek w starym budynku. Rezerwacja polecana.', lat:41.0040, lon:28.9760},
+      {emoji:'🍲', name:'Sefa Restaurant', tags:'Tradycyjna kuchnia turecka · Sultanahmet · ~150–250 TRY', desc:'Małe, lokalne, autentyczne. Porcje domowe – żadnego turystycznego naciągania.', lat:41.0072, lon:28.9762},
+      {emoji:'🥗', name:'Mozaik Restaurant', tags:'Fusion turecko-śródziemnomorski · Sultanahmet · ~350–600 TRY', desc:'Nowoczesne interpretacje klasycznych potraw. Ładne wnętrze, dobre wino.', lat:41.0078, lon:28.9775},
+    ]
+  },
+
+  lunch_sunday: {
+    title: '🍽️ Ostatni lunch w Stambule',
+    subtitle: 'Okolice Eminönü, Grand Bazaar i Spice Bazaar',
+    fromLat: 41.0167, fromLon: 28.9705, fromName: 'Bazar Egipski',
+    restaurants: [
+      {emoji:'🐟', name:'Tarihi Eminönü Balık Ekmek', tags:'Kanapka z rybą · Eminönü · ~80–150 TRY', desc:'Legendarny street food – grillowana ryba w bułce z łodzi przy nabrzeżu Eminönü. Obowiązkowe.', lat:41.0174, lon:28.9735},
+      {emoji:'🏛️', name:'Pandeli Restaurant', tags:'Kuchnia turecka · Bazar Egipski 2. piętro · ~400–700 TRY', desc:'Jeden z najstarszych restaurantów Stambułu, ukryty na piętrze Spice Bazaar. Niezwykłe wnętrze.', lat:41.0168, lon:28.9707},
+      {emoji:'🍖', name:'Hamdi Restaurant', tags:'Rooftop kebab · Eminönü · ~350–600 TRY', desc:'Taras z panoramicznym widokiem na Złoty Róg. Świetny kebab i lahmacun.', lat:41.0183, lon:28.9733},
+      {emoji:'🫘', name:'Kuru Fasülyeci Erzincanlı Ali Baba', tags:'Kuchnia domowa · Eminönü · ~150–250 TRY', desc:'Legendarny gulasz fasolowy – proste, tureckie, wybitne. Działa od 1924 roku.', lat:41.0168, lon:28.9695},
+      {emoji:'🥩', name:'Köfteci Ramiz', tags:'Köfte · Eminönü · ~200–300 TRY', desc:'Niezawodny klasyk – mielone klopsiki, sałatka z fasoli, ayran. Szybko i smacznie.', lat:41.0165, lon:28.9720},
+      {emoji:'🌮', name:'Tarihi Kapalıçarşı Lokantası', tags:'Kuchnia turecka · przy Grand Bazaar · ~200–350 TRY', desc:'Klasyczna lokanta w pobliżu Grand Bazaar. Dania dnia w garach – porcje jak u mamy.', lat:41.0108, lon:28.9682},
+    ]
+  }
+};
+
+// ─── open/close ──────────────────────────────────────────────────────
+function openModal(id) {
+  const d = MODALS[id];
+  if (!d) return;
+
+  document.getElementById('modal-title').textContent = d.title;
+  document.getElementById('modal-subtitle').textContent = d.subtitle || '';
+
+  if (d.restaurants) {
+    document.getElementById('modal-body').innerHTML = renderRestaurantList(d.restaurants, d.fromLat, d.fromLon, d.fromName);
+  } else {
+    document.getElementById('modal-body').innerHTML = d.body || '';
+  }
+
+  _currentLat = d.lat || null;
+  _currentLon = d.lon || null;
+  _currentName = d.title || '';
+
+  const mapWrap = document.getElementById('modal-map-wrap');
+  const mapEl   = document.getElementById('modal-map');
+  const mapBtns = document.getElementById('modal-map-buttons');
+  const appleLink  = document.getElementById('modal-apple-link');
+  const googleLink = document.getElementById('modal-google-link');
+
+  if (d.lat && d.lon) {
+    mapEl.src = osmEmbed(d.lat, d.lon, d.zoom || 0.012);
+    mapWrap.style.display = 'block';
+    appleLink.href  = appleMapsLink(d.lat, d.lon, d.title);
+    googleLink.href = googleMapsLink(d.lat, d.lon);
+    mapBtns.style.display = 'flex';
+  } else {
+    mapEl.src = '';
+    mapWrap.style.display = 'none';
+    mapBtns.style.display = 'none';
+  }
+
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { document.getElementById('modal-map').src = ''; }, 300);
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
